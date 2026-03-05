@@ -1,0 +1,55 @@
+<!-- /*
+* File: work.component.html
+* Author: Traxler Koppány
+* Copyright: 2026, Traxler Koppány
+* Group: Szoft II-N
+* Date: 2026-03-05
+* Github: https://github.com/qtya69/
+* Licenc: MIT
+*/ -->
+<div class="container p-4">
+  <form [formGroup]="workForm" (ngSubmit)="submit()" class="card p-3 shadow-sm">
+    <h2 class="mb-3">Munkaidő naplózás</h2>
+
+    <div class="mb-3">
+      <label class="form-label">Projekt neve:</label>
+      <input formControlName="projekt" class="form-control">
+      
+      @if (workForm.get('projekt')?.touched && workForm.get('projekt')?.invalid) {
+        <div class="text-danger small">
+          A név kötelező és legalább 3 karakter!
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label>Dátum:</label>
+      <input type="date" formControlName="datum" [max]="today" class="form-control">
+      @if (workForm.get('datum')?.touched && workForm.get('datum')?.invalid) {
+        <small class="text-danger">Kötelező és nem lehet jövőbeli!</small>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Ledolgozott órák:</label>
+      <input type="number" step="0.5" formControlName="ora" class="form-control">
+      
+      @if (workForm.get('ora')?.touched && workForm.get('ora')?.invalid) {
+        <div class="text-danger small">Az óra 0.5 és 12 között kell legyen!</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Leírás:</label>
+      <textarea formControlName="leiras" class="form-control"></textarea>
+      
+      @if (workForm.get('leiras')?.touched && workForm.get('leiras')?.invalid) {
+        <div class="text-danger small">A leírás kötelező (max 30 karakter)!</div>
+      }
+    </div>
+
+    <button type="submit" class="btn btn-success" [disabled]="workForm.invalid">
+      Regisztráció
+    </button>
+  </form>
+</div>
